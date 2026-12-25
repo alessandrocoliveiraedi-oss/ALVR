@@ -81,7 +81,7 @@ pub fn resolution_schema() -> PresetSchemaNode {
             content: None,
         })
         .collect(),
-        default_option_display_name: "Medium (width: 4288)".into(),
+        default_option_display_name: "Low (width: 3712)".into(),
         gui: ChoiceControlType::Dropdown,
     })
 }
@@ -378,7 +378,7 @@ pub fn microphone_schema() -> PresetSchemaNode {
         strings: HashMap::new(),
         flags: HashSet::new(),
         options: microhone_options.into_iter().collect(),
-        default_option_display_name: "Disabled".into(),
+        default_option_display_name: "VB Cable".into(),
         gui: ChoiceControlType::Dropdown,
     })
 }

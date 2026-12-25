@@ -1,3 +1,13 @@
+# TEC VR Connect 360
+
+Versão em português do [ALVR](https://github.com/alvr-org/ALVR), por Alessandro Coelho Oliveira (TEC Alessandro 360), para usar o Quest 3 com jogos de VR do PC. Projeto independente, sem vínculo com a equipe do ALVR. Mantém a licença MIT e os créditos originais (veja [LICENSE](LICENSE)).
+
+O PC e o Quest precisam usar a mesma compilação. Baixe as duas partes na aba **Actions**, na execução mais recente de *TEC VR Connect 360*.
+
+O texto abaixo é o README original do ALVR.
+
+---
+
 <p align="center"> <img width="500" src="resources/ALVR-Grey.svg"/> </p>
 
 # ALVR - Air Light VR

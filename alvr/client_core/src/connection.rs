@@ -37,15 +37,15 @@ use crate::audio;
 use alvr_audio as audio;
 
 const INITIAL_MESSAGE: &str = concat!(
-    "Searching for streamer...\n",
-    "Open ALVR on your PC then click \"Trust\"\n",
-    "next to the device entry",
+    "Procurando o PC...\n",
+    "Abra o TEC VR Connect 360 no PC\n",
+    "e clique em \"Autorizar\"",
 );
-const SUCCESS_CONNECT_MESSAGE: &str = "Successful connection!\nPlease wait...";
-const STREAM_STARTING_MESSAGE: &str = "The stream will begin soon\nPlease wait...";
-const SERVER_RESTART_MESSAGE: &str = "The streamer is restarting\nPlease wait...";
-const SERVER_DISCONNECTED_MESSAGE: &str = "The streamer has disconnected.";
-const CONNECTION_TIMEOUT_MESSAGE: &str = "Connection timeout.";
+const SUCCESS_CONNECT_MESSAGE: &str = "Conectado!\nAguarde...";
+const STREAM_STARTING_MESSAGE: &str = "A imagem vai aparecer em instantes\nAguarde...";
+const SERVER_RESTART_MESSAGE: &str = "O programa do PC está reiniciando\nAguarde...";
+const SERVER_DISCONNECTED_MESSAGE: &str = "O PC desconectou.";
+const CONNECTION_TIMEOUT_MESSAGE: &str = "O PC demorou para responder.";
 
 const SOCKET_INIT_RETRY_INTERVAL: Duration = Duration::from_millis(500);
 const CONNECTION_RETRY_INTERVAL: Duration = Duration::from_secs(1);
@@ -72,7 +72,7 @@ pub struct ConnectionContext {
 
 fn set_hud_message(event_queue: &Mutex<VecDeque<ClientCoreEvent>>, message: &str) {
     let message = format!(
-        "ALVR v{}\nhostname: {}\nIP: {}\n\n{message}",
+        "TEC VR Connect 360\nVersão {}\nAparelho: {}\nIP: {}\n\n{message}",
         *ALVR_VERSION,
         Config::load().hostname,
         alvr_system_info::local_ip(),
@@ -105,7 +105,7 @@ pub fn connection_lifecycle_loop(
                 Arc::clone(&lifecycle_state),
                 Arc::clone(&event_queue),
             ) {
-                let message = format!("Connection error:\n{e}\nCheck the PC for more details");
+                let message = format!("Erro de conexão:\n{e}\nVeja os detalhes no PC");
                 set_hud_message(&event_queue, &message);
                 error!("Connection error: {e}");
             }

@@ -1,11 +1,11 @@
 use egui::{self, Color32, Context, CornerRadius, Stroke, TextStyle, ThemePreference, Visuals};
 
-pub const ACCENT: Color32 = Color32::from_rgb(0, 76, 176);
-pub const BG: Color32 = Color32::from_rgb(30, 30, 30);
-pub const LIGHTER_BG: Color32 = Color32::from_rgb(36, 36, 36);
-pub const SECTION_BG: Color32 = Color32::from_rgb(36, 36, 36);
-pub const DARKER_BG: Color32 = Color32::from_rgb(26, 26, 26);
-pub const SEPARATOR_BG: Color32 = Color32::from_rgb(69, 69, 69);
+pub const ACCENT: Color32 = Color32::from_rgb(40, 122, 255);
+pub const BG: Color32 = Color32::from_rgb(16, 35, 63);
+pub const LIGHTER_BG: Color32 = Color32::from_rgb(23, 47, 82);
+pub const SECTION_BG: Color32 = Color32::from_rgb(23, 47, 82);
+pub const DARKER_BG: Color32 = Color32::from_rgb(11, 25, 46);
+pub const SEPARATOR_BG: Color32 = Color32::from_rgb(82, 100, 124);
 pub const FG: Color32 = Color32::from_rgb(250, 250, 250);
 pub const SCROLLBAR_DOT_DIAMETER: f32 = 20.0;
 pub const SWITCH_DOT_DIAMETER: f32 = SCROLLBAR_DOT_DIAMETER;

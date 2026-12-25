@@ -1,0 +1,61 @@
+name: TEC VR Connect 360
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [tec-vr-connect-360]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  windows:
+    name: Programa do PC
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: Swatinem/rust-cache@v2
+      - uses: crazy-max/ghaction-chocolatey@v4
+        with:
+          args: install zip unzip pkgconfiglite
+      - run: cargo xtask prepare-deps --platform windows
+      - run: cargo xtask build-streamer --platform windows --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TEC-VR-Connect-360-PC
+          path: ./build/alvr_streamer_windows
+
+  android:
+    name: APK do Quest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-32"
+      - uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26b
+      - run: cargo xtask prepare-deps --platform android
+      - env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        working-directory: ./alvr/client_openxr
+        run: cargo xtask build-client --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TEC-VR-Connect-360-Quest
+          path: ./build/alvr_client_android/alvr_client_android.apk

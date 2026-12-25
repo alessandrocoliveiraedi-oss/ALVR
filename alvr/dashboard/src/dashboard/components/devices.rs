@@ -66,8 +66,8 @@ impl DevicesTab {
                             ui.add_space(theme::FRAME_TEXT_SPACING);
                             ui.heading(
                                 RichText::new(
-                                    "ALVR requires running SteamVR! \
-                                    Devices will not be discovered or connected.",
+                                    "Abra o SteamVR primeiro. \
+                                    Sem ele, o Quest não aparece aqui.",
                                 )
                                 .color(Color32::BLACK)
                                 .size(16.0),
@@ -76,7 +76,7 @@ impl DevicesTab {
 
                         #[cfg(not(target_arch = "wasm32"))]
                         ui.with_layout(Layout::right_to_left(eframe::emath::Align::Center), |ui| {
-                            if ui.button("Launch SteamVR").clicked() {
+                            if ui.button("Abrir SteamVR").clicked() {
                                 crate::steamvr_launcher::LAUNCHER.lock().launch_steamvr();
                             }
                         });
@@ -123,7 +123,7 @@ impl DevicesTab {
         });
 
         if let Some(mut state) = self.edit_popup_state.take() {
-            Window::new("Edit connection")
+            Window::new("Editar conexão")
                 .anchor(Align2::CENTER_CENTER, (0.0, 0.0))
                 .resizable(false)
                 .collapsible(false)
@@ -133,7 +133,7 @@ impl DevicesTab {
                     ui.columns(2, |ui| {
                         ui[0].horizontal(|ui| {
                             ui.add_space(5.0);
-                            ui.label("Hostname:");
+                            ui.label("Aparelho:");
                         });
                         ui[1].add_enabled(
                             state.new_devices,
@@ -142,22 +142,22 @@ impl DevicesTab {
 
                         ui[0].horizontal(|ui| {
                             ui.add_space(5.0);
-                            ui.label("IP Addresses:");
+                            ui.label("Endereços IP:");
                         });
                         for address in &mut state.ips {
                             ui[1].text_edit_singleline(address);
                         }
-                        if ui[1].button("Add new").clicked() {
+                        if ui[1].button("Adicionar").clicked() {
                             state.ips.push("192.168.X.X".into());
                         }
                     });
 
                     ui.columns(2, |ui| {
-                        if ui[0].button("Cancel").clicked() {
+                        if ui[0].button("Cancelar").clicked() {
                             return;
                         }
 
-                        if ui[1].button("Save").clicked() {
+                        if ui[1].button("Salvar").clicked() {
                             let manual_ips =
                                 state.ips.iter().filter_map(|s| s.parse().ok()).collect();
 
@@ -205,7 +205,7 @@ fn wired_client_section(
                     .num_columns(2)
                     .spacing(egui::vec2(8.0, 8.0))
                     .show(ui, |ui| {
-                        ui.heading("Wired Connection");
+                        ui.heading("Conexão por cabo USB");
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             let mut wired = maybe_client.is_some();
 
@@ -233,7 +233,7 @@ fn wired_client_section(
 
                         if let Some(progress) = adb_download_progress.filter(|p| *p < 1.0) {
                             ui.horizontal(|ui| {
-                                ui.label("ADB download progress");
+                                ui.label("Baixando o suporte ao cabo");
                             });
                             ui.horizontal(|ui| {
                                 ui.add(ProgressBar::new(progress).animate(true).show_percentage());
@@ -268,7 +268,7 @@ fn new_clients_section(
             ui.vertical_centered_justified(|ui| {
                 ui.horizontal(|ui| {
                     ui.add_space(theme::FRAME_TEXT_SPACING);
-                    ui.heading("New Wireless Devices");
+                    ui.heading("Aparelhos encontrados no Wi-Fi");
 
                     // Extend to the right
                     ui.with_layout(Layout::right_to_left(Align::Center), |_| ());
@@ -287,7 +287,7 @@ fn new_clients_section(
                                     ui.label(hostname);
                                 });
                                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                                    if ui.button("Trust").clicked() {
+                                    if ui.button("Autorizar").clicked() {
                                         request = Some(ServerRequest::UpdateClientList {
                                             hostname: hostname.clone(),
                                             action: ClientConnectionsAction::Trust,
@@ -317,11 +317,11 @@ fn trusted_clients_section(
             Grid::new(0).num_columns(2).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.add_space(theme::FRAME_TEXT_SPACING);
-                    ui.heading("Trusted Wireless Devices");
+                    ui.heading("Aparelhos autorizados");
                 });
 
                 ui.with_layout(Layout::right_to_left(eframe::emath::Align::Center), |ui| {
-                    if ui.button("Add device manually").clicked() {
+                    if ui.button("Adicionar pelo IP").clicked() {
                         *edit_popup_state = Some(EditPopupState {
                             hostname: "XXXX.client.local.".into(),
                             new_devices: true,

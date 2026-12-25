@@ -89,14 +89,14 @@ impl Dashboard {
             server_restarting_condvar: Arc::new(Condvar::new()),
             selected_tab: Tab::Devices,
             tab_labels: [
-                (Tab::Devices, "🔌  Devices"),
-                (Tab::Statistics, "📈  Statistics"),
-                (Tab::Settings, "🔧  Settings"),
+                (Tab::Devices, "🔌  Conexão"),
+                (Tab::Statistics, "📈  Desempenho"),
+                (Tab::Settings, "🔧  Ajustes"),
                 #[cfg(not(target_arch = "wasm32"))]
-                (Tab::Installation, "💾  Installation"),
-                (Tab::Logs, "📝  Logs"),
-                (Tab::Debug, "🐞  Debug"),
-                (Tab::About, "ℹ  About"),
+                (Tab::Installation, "💾  Instalação"),
+                (Tab::Logs, "📝  Registros"),
+                (Tab::Debug, "🐞  Avançado"),
+                (Tab::About, "ℹ  Sobre"),
             ]
             .into_iter()
             .collect(),
@@ -245,7 +245,7 @@ impl eframe::App for Dashboard {
                 .show(ui, |ui| {
                     ui.with_layout(Layout::top_down_justified(Align::Center), |ui| {
                         ui.add_space(13.0);
-                        ui.heading(RichText::new("ALVR").size(25.0).strong());
+                        ui.heading(RichText::new("TEC VR\nConnect 360").size(20.0).strong());
                         egui::warn_if_debug_build(ui);
                     });
 
@@ -262,10 +262,10 @@ impl eframe::App for Dashboard {
                             ui.add_space(5.0);
 
                             if connected_to_server {
-                                if ui.button("Restart SteamVR").clicked() {
+                                if ui.button("Reiniciar SteamVR").clicked() {
                                     self.restart_steamvr(&mut requests);
                                 }
-                            } else if ui.button("Launch SteamVR").clicked() {
+                            } else if ui.button("Abrir SteamVR").clicked() {
                                 crate::steamvr_launcher::LAUNCHER.lock().launch_steamvr();
                             }
 
@@ -278,9 +278,9 @@ impl eframe::App for Dashboard {
                                     |ui| {
                                         ui.label(
                                             if connected_to_server {
-                                                RichText::new("Connected").color(theme::OK_GREEN)
+                                                RichText::new("Aberto").color(theme::OK_GREEN)
                                             } else {
-                                                RichText::new("Disconnected").color(theme::KO_RED)
+                                                RichText::new("Fechado").color(theme::KO_RED)
                                             }
                                             .size(13.0),
                                         )

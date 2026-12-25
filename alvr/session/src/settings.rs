@@ -1645,7 +1645,7 @@ pub fn session_settings_default() -> SettingsDefault {
         variant: FrameSizeDefaultVariant::Absolute,
         Scale: 1.0,
         Absolute: FrameSizeAbsoluteDefault {
-            width: 2144,
+            width: 1856,
             height: OptionalDefault {
                 set: false,
                 content: 1072,
@@ -1955,7 +1955,7 @@ pub fn session_settings_default() -> SettingsDefault {
                 },
             },
             microphone: SwitchDefault {
-                enabled: cfg!(target_os = "linux"),
+                enabled: true,
                 content: MicrophoneConfigDefault {
                     gui_collapsed: true,
                     devices: MicrophoneDevicesConfigDefault {
@@ -1963,7 +1963,7 @@ pub fn session_settings_default() -> SettingsDefault {
                             source: default_custom_audio_device.clone(),
                             sink: default_custom_audio_device,
                         },
-                        variant: MicrophoneDevicesConfigDefaultVariant::Automatic,
+                        variant: MicrophoneDevicesConfigDefaultVariant::VBCable,
                     },
                     buffering: AudioBufferingConfigDefault {
                         gui_collapsed: true,
@@ -2311,7 +2311,7 @@ pub fn session_settings_default() -> SettingsDefault {
                 linux_async_reprojection: false,
             },
             velocities_multiplier: 1.0,
-            open_setup_wizard: alvr_common::is_stable() || alvr_common::is_nightly(),
+            open_setup_wizard: true,
             new_version_popup: SwitchDefault {
                 enabled: alvr_common::is_stable(),
                 content: NewVersionPopupConfigDefault {

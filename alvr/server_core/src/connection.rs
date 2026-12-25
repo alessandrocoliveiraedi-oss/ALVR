@@ -598,7 +598,17 @@ fn connection_pipeline(
         con_bail!("Only streaming clients are supported for now");
     };
 
-    let initial_settings = session_manager_lock.settings().clone();
+    #[cfg_attr(target_os = "linux", allow(unused_mut))]
+    let mut initial_settings = session_manager_lock.settings().clone();
+
+    // Without the virtual cable, stream without microphone instead of refusing the connection.
+    #[cfg(not(target_os = "linux"))]
+    if let Switch::Enabled(config) = &initial_settings.audio.microphone
+        && let Err(e) = alvr_audio::new_virtual_microphone_pair(config.devices.clone())
+    {
+        warn!("Microfone do Quest desativado nesta conexão: {e}");
+        initial_settings.audio.microphone = Switch::Disabled;
+    }
 
     fn get_view_res(config: FrameSize, default_res: UVec2) -> UVec2 {
         let res = match config {

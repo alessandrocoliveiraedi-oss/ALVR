@@ -72,7 +72,7 @@ impl SetupWizard {
             ui.add_space(60.0);
             ui.vertical(|ui| {
                 ui.add_space(30.0);
-                ui.heading(RichText::new("Welcome to ALVR").size(30.0));
+                ui.heading(RichText::new("Bem-vindo ao TEC VR Connect 360").size(30.0));
                 ui.add_space(5.0);
             });
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -84,18 +84,15 @@ impl SetupWizard {
         });
         ui.separator();
         match &self.page {
-            Page::Welcome => page_content(
-                ui,
-                "This setup wizard will help you setup ALVR.",
-                "",
-                |_| (),
-            ),
+            Page::Welcome => {
+                page_content(ui, "Vamos preparar o PC para receber o Quest.", "", |_| ())
+            }
             Page::ResetSettings => page_content(
                 ui,
-                "Reset settings",
-                "It is recommended to reset your settings everytime you update ALVR.",
+                "Restaurar ajustes",
+                "Recomendado sempre que instalar uma versão nova.",
                 |ui| {
-                    if ui.button("Reset settings").clicked() {
+                    if ui.button("Restaurar ajustes").clicked() {
                         request = Some(SetupWizardRequest::ServerRequest(
                             ServerRequest::UpdateSession(Box::default()),
                         ));
@@ -104,16 +101,16 @@ impl SetupWizard {
             ),
             Page::HardwareRequirements => page_content(
                 ui,
-                "Hardware requirements",
-                r"ALVR requires a dedicated and recent graphics card. Low-end Intel integrated graphics may fail to work.
-Make sure you have at least one output audio device.",
+                "Computador",
+                r"É preciso uma placa de vídeo dedicada. O mínimo é NVIDIA GTX série 10 ou AMD equivalente.
+Deixe pelo menos uma saída de som ativa no Windows.",
                 |_| (),
             ),
             Page::SoftwareRequirements => page_content(
                 ui,
-                "Software requirements",
+                "Microfone do Quest",
                 if cfg!(windows) {
-                    r"To stream the headset microphone on Windows you need to install Virtual Audio Cable, VB-Cable, Voicemeeter"
+                    r"Para usar o microfone do Quest, instale o VB-CABLE no PC. No jogo, escolha CABLE Output como microfone."
                 } else if cfg!(target_os = "linux") {
                     r"You need the PipeWire (0.3.49+ version) audio system to be able to stream audio and use microphone."
                 } else {
@@ -122,20 +119,20 @@ Make sure you have at least one output audio device.",
                 #[allow(unused_variables)]
                 |ui| {
                     #[cfg(windows)]
-                    if ui.button("Download Virtual Audio Cable (Lite)").clicked() {
+                    if ui.button("Abrir a página do VB-CABLE").clicked() {
                         ui.ctx().open_url(eframe::egui::OpenUrl::same_tab(
-                            "https://software.muzychenko.net/freeware/vac470lite.zip",
+                            "https://vb-audio.com/Cable/",
                         ));
                     }
                 },
             ),
             Page::Firewall => page_content(
                 ui,
-                "Firewall",
-                r"To communicate with the headset, some firewall rules need to be set.
-This requires administrator rights!",
+                "Permissão de rede",
+                r"O Windows precisa liberar a comunicação com o Quest.
+Vai aparecer um pedido de administrador.",
                 |ui| {
-                    if ui.button("Add firewall rules").clicked() {
+                    if ui.button("Liberar no firewall").clicked() {
                         request = Some(SetupWizardRequest::ServerRequest(
                             ServerRequest::AddFirewallRules,
                         ));
@@ -144,14 +141,14 @@ This requires administrator rights!",
             ),
             Page::Recommendations => page_content(
                 ui,
-                "Recommendations",
-                r"ALVR supports multiple types of PC hardware and headsets but not all might work correctly with default settings. Please try tweaking different settings like resolution, bitrate, encoder and others if your ALVR experience is not optimal.",
+                "Ajustes iniciais",
+                r"O programa começa com 72 Hz, resolução baixa e 30 Mbit/s, para placas como a GTX 1650. Se ficar estável, aumente um ajuste de cada vez.",
                 |_| (),
             ),
             Page::Finished => page_content(
                 ui,
-                "Finished",
-                r#"You can always restart this setup wizard from the "Installation" tab on the left."#,
+                "Pronto",
+                r#"Você pode abrir este assistente de novo na aba Instalação."#,
                 |_| (),
             ),
         };
@@ -161,14 +158,14 @@ This requires administrator rights!",
             ui.horizontal(|ui| {
                 ui.add_space(15.0);
                 if self.page == Page::Finished {
-                    if ui.button("Finish").clicked() {
+                    if ui.button("Concluir").clicked() {
                         request = Some(SetupWizardRequest::Close { finished: true });
                     }
-                } else if ui.button("Next").clicked() {
+                } else if ui.button("Avançar").clicked() {
                     self.page = index_to_page(self.page as usize + 1);
                 }
                 if ui
-                    .add_visible(self.page != Page::Welcome, Button::new("Back"))
+                    .add_visible(self.page != Page::Welcome, Button::new("Voltar"))
                     .clicked()
                 {
                     self.page = index_to_page(self.page as usize - 1);
